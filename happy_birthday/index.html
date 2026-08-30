@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A small digital universe, made for you.</title>
+    <!-- SEO meta tags -->
+    <meta name="description" content="An interactive, cinematic digital art installation created specifically for a birthday." />
+    <!-- Clean favicon override -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>" />
+  </head>
+  <body>
+    <!-- Custom Cursor Nodes -->
+    <div class="custom-cursor" id="cursor-dot"></div>
+    <div class="custom-cursor-ring" id="cursor-ring"></div>
+
+    <!-- WebGL Canvas Anchor -->
+    <div id="canvas-container"></div>
+
+    <!-- System Loader Screen -->
+    <div id="loader-overlay">
+      <div class="loader-content">
+        <div class="loader-status-container">
+          <div class="loader-log" id="log-0">initializing system...</div>
+          <div class="loader-log" id="log-1">collecting good memories...</div>
+          <div class="loader-log" id="log-2">loading unnecessary chaos...</div>
+          <div class="loader-log" id="log-3">calculating birthday energy...</div>
+          <div class="loader-log" id="log-4">bypassing calculations...</div>
+          <div class="loader-log" id="log-5">almost there...</div>
+          <div class="loader-log" id="log-6">system ready.</div>
+        </div>
+        <div class="loader-progress-track">
+          <div class="loader-progress-bar" id="progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Sound Toggle -->
+    <button class="audio-control-btn" id="audio-toggle" aria-label="Toggle Sound">
+      SOUND [OFF]
+    </button>
+
+    <!-- Technical metadata labels -->
+    <div class="metadata-corner">
+      <div>SYS_STATUS: ONLINE</div>
+      <div>CORE_INDEX: 365_B</div>
+      <div id="meta-date">AUG 30</div>
+    </div>
+
+    <!-- Main Narrative App Layer -->
+    <div id="app">
+      
+      <!-- Scene 4: Hero -->
+      <section class="scroll-section" id="scene-hero">
+        <div class="content-wrapper" style="text-align: center;">
+          <span class="editorial-number">01 // START</span>
+          <h1 class="reveal-text" id="hero-line1">TODAY</h1>
+          <h1 class="reveal-text" id="hero-line2" style="font-size: clamp(1.5rem, 5vw, 4.5rem); color: var(--color-text-stone); margin-top: 1rem;">IS A LITTLE DIFFERENT.</h1>
+          <h1 class="reveal-text" id="hero-line3" style="font-size: clamp(1.5rem, 5vw, 4.5rem); margin-top: 1rem;">BECAUSE YOU ARE.</h1>
+          <h2 class="reveal-text" id="hero-birthday" style="font-size: 1.15rem; font-family: var(--font-mono); letter-spacing: 0.3em; margin-top: 1.8rem; color: var(--color-text-ivory);">HAPPY BIRTHDAY.</h2>
+          <p class="cinematic-body" id="hero-sub" style="margin: 1.5rem auto 0; font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.1em;"></p>
+          <button class="btn-cinematic" id="enter-btn">ENTER →</button>
+        </div>
+      </section>
+
+      <!-- Scene 5: First Reveal -->
+      <section class="scroll-section" id="scene-reveal">
+        <div class="content-wrapper">
+          <span class="editorial-number">02 // DISCOVERY</span>
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <p class="cinematic-body" id="rev-1">You probably expected a message.</p>
+            <p class="cinematic-body" id="rev-2">Maybe a cake emoji.</p>
+            <p class="cinematic-body" id="rev-3">Maybe a paragraph.</p>
+            <p class="cinematic-body" id="rev-4">But...</p>
+            <h2 class="reveal-text glow-text-copper" id="rev-main" style="margin-top: 1.5rem;">I made you a website instead.</h2>
+            <p class="cinematic-body" id="rev-sub" style="font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-text-stone);"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 7: 365 Lights -->
+      <section class="scroll-section" id="scene-365">
+        <div class="content-wrapper" style="text-align: center;">
+          <span class="editorial-number">03 // CHANCES</span>
+          <h2 class="reveal-text glow-text-chartreuse" id="title-365">365</h2>
+          <p class="cinematic-body" id="desc-365" style="margin: 1.5rem auto 0; max-width: 500px;"></p>
+          <div class="point-phrase-popup" id="phrase-bubble">A late night convo</div>
+          <p class="cinematic-body" id="footer-365" style="margin-top: 60vh; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.05em; color: var(--color-text-stone);"></p>
+        </div>
+      </section>
+
+      <!-- Scene 8: Quote Gallery -->
+      <section class="scroll-section" id="scene-quotes">
+        <div class="content-wrapper" style="position: relative; min-height: 120vh; width: 100%;">
+          <span class="editorial-number" style="position: absolute; top: 0; left: 0;">04 // PERSPECTIVES</span>
+          <h2 class="reveal-text glow-text-copper" id="title-quotes" style="text-align: center; margin-top: 2rem; font-size: clamp(2rem, 8vw, 5rem);">PERSPECTIVES</h2>
+          <div id="quotes-container" style="position: relative; width: 100%; min-height: 100vh; margin-top: 2rem;">
+            <!-- Quote panels will load dynamically from config -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 9: NEET Chapter -->
+      <section class="scroll-section" id="scene-neet">
+        <div class="content-wrapper" style="max-width: 800px;">
+          <span class="editorial-number">05 // MATURITY</span>
+          <h2 class="reveal-text glow-text-coral" id="title-neet" style="margin-top: 2rem; margin-bottom: 2rem; font-size: clamp(2rem, 8vw, 5rem);">THE CHAPTER</h2>
+          <div class="neet-step" id="neet-1">
+            <p class="cinematic-body" id="neet-intro"></p>
+          </div>
+          <div class="neet-step" id="neet-labels" style="display: flex; gap: 2rem; margin: 2rem 0; font-family: var(--font-mono); font-size: 0.9rem; text-transform: uppercase;">
+            <span id="nl-0" style="color: var(--accent-coral);"></span>
+            <span id="nl-1" style="color: var(--accent-coral);"></span>
+            <span id="nl-2" style="color: var(--accent-coral);"></span>
+          </div>
+          <div class="neet-step" id="neet-empathy">
+            <p class="cinematic-body" style="font-size: 1.15rem;"></p>
+          </div>
+          <div class="neet-step" id="neet-truth" style="margin-top: 3rem;">
+            <p class="cinematic-body" style="color: var(--color-text-ivory);"></p>
+          </div>
+          <div id="neet-highlights" style="margin-top: 3rem;">
+            <h2 class="reveal-text glow-text-coral" id="nh-0"></h2>
+            <h2 class="reveal-text" id="nh-1"></h2>
+            <h2 class="reveal-text glow-text-coral" id="nh-2"></h2>
+          </div>
+          <div id="neet-patience" style="margin-top: 4rem; display: flex; flex-direction: column; gap: 1rem;">
+            <!-- Will load paragraphs dynamically -->
+          </div>
+          <div class="neet-step" id="neet-outro" style="margin-top: 4rem;">
+            <p class="cinematic-body" style="font-family: var(--font-mono); font-size: 1rem; color: var(--color-text-ivory); text-transform: uppercase; letter-spacing: 0.25em;"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 10: Future Room -->
+      <section class="scroll-section" id="scene-future">
+        <div class="content-wrapper" style="text-align: center;">
+          <span class="editorial-number">06 // THE HORIZON</span>
+          <h2 class="reveal-text glow-text-blue" id="fut-heading">You don't know which door you'll walk through.</h2>
+          <p class="cinematic-body" id="fut-subheading" style="margin: 1.5rem auto 0;"></p>
+          
+          <div class="doors-grid">
+            <div class="future-door" id="door-0">
+              <span class="door-label">something unexpected</span>
+            </div>
+            <div class="future-door" id="door-1">
+              <span class="door-label">something difficult</span>
+            </div>
+            <div class="future-door" id="door-2">
+              <span class="door-label">something beautiful</span>
+            </div>
+            <div class="future-door" id="door-3">
+              <span class="door-label">something completely random</span>
+            </div>
+          </div>
+          <p class="cinematic-body" id="fut-footer" style="margin-top: 4rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-text-stone); text-transform: uppercase; letter-spacing: 0.1em;"></p>
+        </div>
+      </section>
+
+      <!-- Scene 11: The Serious Machine -->
+      <section class="scroll-section" id="scene-machine">
+        <div class="content-wrapper" style="text-align: center;">
+          <span class="editorial-number">07 // DIAGNOSTIC</span>
+          <h2 class="reveal-text glow-text-coral" id="mac-title" style="font-size: clamp(2rem, 5vw, 4.5rem);">THE VERY SERIOUS MACHINE</h2>
+          <p class="cinematic-body" id="mac-sub" style="margin: 1rem auto 0; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;"></p>
+          
+          <div class="machine-console">
+            <div class="machine-screen" id="mach-screen">
+              SYSTEM_IDLE
+            </div>
+            <button class="btn-cinematic" id="mach-btn" style="margin-top: 0; width: 100%; justify-content: center;"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 12: Oracle -->
+      <section class="scroll-section" id="scene-oracle">
+        <div class="content-wrapper" style="text-align: center;">
+          <span class="editorial-number">08 // THE ORACLE</span>
+          <h2 class="reveal-text glow-text-copper" id="ora-title">ASK THE ORACLE</h2>
+          
+          <div class="oracle-holder">
+            <div class="oracle-circle" id="ora-circle" aria-label="Oracle Orb">
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-copper); letter-spacing: 0.2em; text-transform: uppercase;">REVEAL</span>
+            </div>
+            <p class="oracle-msg" id="ora-msg">Click the orb to consult the database.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 13: Friendship Archive -->
+      <section class="scroll-section" id="scene-archive">
+        <div class="content-wrapper">
+          <span class="editorial-number">09 // ARCHIVE</span>
+          <h2 class="reveal-text" style="font-size: clamp(2rem, 5vw, 4rem);">FRIENDSHIP ARCHIVES</h2>
+          <p class="cinematic-body" style="margin-top: 1rem; max-width: 500px;">A collection of non-physical files logged throughout the narrative database.</p>
+          
+          <div class="archive-grid" id="arch-grid">
+            <!-- Grid loaded dynamically from config -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 14: Quiet Section -->
+      <section class="scroll-section" id="scene-quiet">
+        <div class="content-wrapper">
+          <div class="quiet-text-block" id="quiet-block">
+            <p>Hey.</p>
+            <p>You don't always have to be productive.</p>
+            <p>You don't always have to know what you're doing.</p>
+            <p>You don't always have to be okay.</p>
+            <p>Sometimes you can just exist.</p>
+            <p class="ivory">And today...</p>
+            <p class="ivory">you can just have a birthday.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 15: Star Field (Wishes) -->
+      <section class="scroll-section" id="scene-wishes">
+        <div class="content-wrapper" style="text-align: center;">
+          <span class="editorial-number">10 // ASPIRATIONS</span>
+          <h2 class="reveal-text glow-text-copper" style="font-size: clamp(2rem, 6vw, 4rem);">A few things I wish for you.</h2>
+          <p class="wish-instructions" id="wish-prompt">CLICK FLOATING STARS IN THE SKY TO EXTRACT WISHES</p>
+          
+          <div class="wish-display-container">
+            <div class="wish-display-text" id="wish-txt"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 17: Final Message -->
+      <section class="scroll-section" id="scene-final">
+        <div class="content-wrapper">
+          <span class="editorial-number">11 // STATEMENT</span>
+          <div id="final-block">
+            <!-- Dynamic loading -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 18: Cosmic Celebration -->
+      <section class="scroll-section" id="scene-celebration">
+        <h2 class="celebration-word glow-text-copper" id="cel-1">HAPPY</h2>
+        <h2 class="celebration-word glow-text-coral" id="cel-2">BIRTHDAY</h2>
+        <h2 class="celebration-word glow-text-chartreuse" id="cel-3">TO</h2>
+        <h2 class="celebration-word glow-text-blue" id="cel-4">YOU.</h2>
+        <div class="celebration-meta" id="cel-meta">✨ I hope this year surprises you.</div>
+      </section>
+
+      <!-- Scene 19: Ending -->
+      <section class="scroll-section" id="scene-ending">
+        <div class="content-wrapper" style="text-align: center;">
+          <h2 class="end-title">THE END</h2>
+          <p class="end-sub">...probably.</p>
+          <button class="btn-cinematic" id="secret-btn" style="margin-top: 3rem;">ONE LAST THING</button>
+        </div>
+      </section>
+
+    </div><!-- End #app -->
+
+    <!-- Slide Out Archive Drawer -->
+    <div class="archive-drawer" id="arch-drawer">
+      <button class="drawer-close" id="drawer-close-btn">← CLOSE_FILE</button>
+      <div class="drawer-content">
+        <span class="editorial-number" id="drawer-file-id">FILE_000</span>
+        <h3 class="reveal-text glow-text-copper" id="drawer-file-title" style="font-size: clamp(1.5rem, 3.5vw, 2.2rem);">FILE NAME</h3>
+        <p class="drawer-text" id="drawer-file-body">Lorem ipsum dolor sit amet.</p>
+      </div>
+    </div>
+
+    <!-- Secret Ending Overlay -->
+    <div id="secret-overlay">
+      <div class="secret-container">
+        <p class="secret-txt" id="sec-0"></p>
+        <p class="secret-txt" id="sec-1"></p>
+        <p class="secret-txt" id="sec-2"></p>
+        <p class="secret-txt glow" id="sec-3"></p>
+        <span class="secret-signature" id="sec-sig"></span>
+      </div>
+    </div>
+
+    <!-- Transition interlude overlay -->
+    <div id="scene-transition-overlay">
+      <span class="interlude-txt" id="inter-txt">Wait.</span>
+      <span class="interlude-txt" id="inter-txt-2" style="margin-top: 1rem;">We're not done.</span>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
