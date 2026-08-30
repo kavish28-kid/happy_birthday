@@ -195,9 +195,11 @@ export const CONFIG = {
   // Scene 19 - Secret Ending
   SECRET: {
     paragraphs: [
-      "Here's to whatever comes next."
+      "Here's to whatever comes next.",
+      "To the parts you can plan.",
+      "And the parts that surprise you anyway."
     ],
-    closing: "Happy Birthday, Sachi. ❤️",
-    author: "— your friend"
+    closing: "Happy Birthday, Sachi.",
+    author: "- your friend"
   }
 };

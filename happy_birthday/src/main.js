@@ -152,9 +152,10 @@ class App {
     finalBlock.appendChild(high);
 
     // Secret ending text
-    document.getElementById('sec-0').innerText = CONFIG.SECRET.paragraphs[0];
-    document.getElementById('sec-1').innerText = CONFIG.SECRET.paragraphs[1];
-    document.getElementById('sec-2').innerText = CONFIG.SECRET.paragraphs[2];
+    CONFIG.SECRET.paragraphs.forEach((text, index) => {
+      const line = document.getElementById(`sec-${index}`);
+      if (line) line.innerText = text;
+    });
     document.getElementById('sec-3').innerText = CONFIG.SECRET.closing;
     document.getElementById('sec-sig').innerText = CONFIG.SECRET.author;
   }
